@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M4-S26 · Diagnóstico técnico-económico IA</title>
+  <meta name="description" content="Aplicación estática para analizar una integración de IA generativa en atención al cliente B2B.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">M4-S26 · GitHub Pages</p>
+      <h1>Diagnóstico técnico-económico de integración IA</h1>
+      <p class="lead">Aplicación estática para evaluar una integración de IA generativa en soporte B2B, comparando API externa frente a plataforma cloud gestionada.</p>
+      <div class="hero__actions">
+        <a class="button" href="#datos">Calcular caso</a>
+        <a class="button button--ghost" href="#decision">Ver decisión</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="#caso">Caso</a>
+    <a href="#datos">Datos</a>
+    <a href="#resultados">Cálculos</a>
+    <a href="#matriz">Matriz</a>
+    <a href="#raid">Mini-RAID</a>
+    <a href="#decision">Decisión</a>
+    <a href="#resumen">Resumen</a>
+  </nav>
+
+  <main>
+    <section id="caso" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">1. Contexto</p>
+        <h2>Caso de trabajo</h2>
+      </div>
+      <p>Una empresa mediana de servicios B2B quiere reducir el tiempo medio de respuesta de soporte usando IA generativa. El sistema debe resumir tickets largos, sugerir respuestas iniciales, buscar información en documentación interna y clasificar urgencias, manteniendo revisión humana, trazabilidad y protección de datos personales.</p>
+      <div class="notice">
+        <strong>Aviso de privacidad:</strong> esta aplicación no usa APIs externas, no envía datos a servidores y no debe contener datos personales reales, claves ni información confidencial.
+      </div>
+    </section>
+
+    <section id="datos" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">2. Entrada</p>
+        <h2>Datos del ejercicio</h2>
+      </div>
+      <form id="caseForm" class="grid form-grid">
+        <label>Tickets mensuales
+          <input type="number" id="tickets" min="0" value="12000">
+        </label>
+        <label>Consultas IA por ticket
+          <input type="number" id="consultasTicket" min="0" value="2" step="0.1">
+        </label>
+        <label>Tokens entrada por consulta
+          <input type="number" id="tokensEntrada" min="0" value="2500">
+        </label>
+        <label>Tokens salida por consulta
+          <input type="number" id="tokensSalida" min="0" value="600">
+        </label>
+        <label>Tiempo actual por ticket (min)
+          <input type="number" id="tiempoActual" min="0" value="12">
+        </label>
+        <label>Tiempo esperado con IA (min)
+          <input type="number" id="tiempoIA" min="0" value="8">
+        </label>
+        <label>Coste hora soporte (€)
+          <input type="number" id="costeHora" min="0" value="22" step="0.01">
+        </label>
+        <label>Latencia máxima deseada (s)
+          <input type="number" id="latencia" min="0" value="4" step="0.1">
+        </label>
+      </form>
+      <div class="button-row">
+        <button id="btnCalcular" type="button">Recalcular</button>
+        <button id="btnReset" type="button" class="button--secondary">Restaurar datos del caso</button>
+      </div>
+      <p id="validationMessage" class="validation" role="status"></p>
+    </section>
+
+    <section id="resultados" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">3. Resultados</p>
+        <h2>Cálculos básicos</h2>
+      </div>
+      <div class="result-grid" aria-live="polite">
+        <article><span>Consultas mensuales</span><strong id="outConsultas">-</strong></article>
+        <article><span>Tokens entrada/mes</span><strong id="outTokensIn">-</strong></article>
+        <article><span>Tokens salida/mes</span><strong id="outTokensOut">-</strong></article>
+        <article><span>Horas ahorradas/mes</span><strong id="outHoras">-</strong></article>
+        <article><span>Ahorro humano bruto</span><strong id="outAhorro">-</strong></article>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Concepto</th><th>Fórmula</th><th>Resultado</th></tr></thead>
+        <tbody id="tablaCalculos"></tbody>
+      </table>
+      <p class="helper">El ahorro es bruto: para un ROI completo habría que restar tokens, embeddings, base vectorial, observabilidad, seguridad, integración y revisión humana.</p>
+    </section>
+
+    <section id="matriz" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">4. Comparación</p>
+        <h2>Matriz API externa vs. cloud gestionado</h2>
+      </div>
+      <table class="data-table matrix-table">
+        <thead><tr><th>Criterio</th><th>API externa</th><th>Cloud gestionado</th><th>Mejor opción</th><th>Motivo técnico</th></tr></thead>
+        <tbody id="tablaMatriz"></tbody>
+      </table>
+    </section>
+
+    <section id="raid" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">5. Gestión</p>
+        <h2>Mini-RAID</h2>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Tipo</th><th>Elemento identificado</th><th>Impacto</th><th>Acción propuesta</th></tr></thead>
+        <tbody id="tablaRaid"></tbody>
+      </table>
+    </section>
+
+    <section id="decision" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">6. Decisión</p>
+        <h2>Recomendación final</h2>
+      </div>
+      <div class="decision-card">
+        <h3>Opción recomendada: Plataforma cloud gestionada con patrón RAG asistido</h3>
+        <p>La opción cloud gestionada equilibra mejor trazabilidad, permisos, observabilidad, integración con CRM/ERP y control de datos personales. Aunque exige más diseño inicial que una API externa directa, permite gobernar el uso de tokens, aplicar IAM, registrar inferencias y mantener revisión humana obligatoria antes de responder al cliente.</p>
+        <ul>
+          <li><strong>Mayor riesgo:</strong> exposición de PII, prompt injection o respuestas incorrectas si la base documental no está gobernada.</li>
+          <li><strong>Control mínimo:</strong> masking de PII, RAG curado, logs centralizados, cuotas de tokens, validación de salidas y fallback humano.</li>
+          <li><strong>Métrica de éxito:</strong> reducir el tiempo medio de 12 a 8 minutos por ticket sin superar umbrales de coste, errores ni incidencias de privacidad.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="resumen" class="card">
+      <div class="section-heading">
+        <p class="eyebrow">7. Entrega</p>
+        <h2>Resumen copiable</h2>
+      </div>
+      <textarea id="summary" rows="14" aria-label="Resumen de entrega"></textarea>
+      <div class="button-row">
+        <button id="btnResumen" type="button">Generar resumen</button>
+        <button id="btnCopiar" type="button" class="button--secondary">Copiar resumen</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto académico de Javier Jimenez · Sin datos reales, sin credenciales y sin conexión a APIs externas.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
